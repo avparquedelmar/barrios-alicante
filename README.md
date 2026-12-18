@@ -28,25 +28,27 @@ En QGIS basta con arrastrar el GeoJSON guardado a la ventana del mapa. Para obte
 
 ## Tu primera aplicación en JavaScript
 
-[Un barrio al azar](https://avparquedelmar.github.io/barrios-alicante/ejemplo.html) elige una zona, indica cuántas piezas tiene y abre su mapa. Todo cabe en [un archivo HTML](ejemplo.html).
+[¿En qué barrio?](https://avparquedelmar.github.io/barrios-alicante/ejemplo.html) muestra cómo averiguar a qué barrio pertenece un punto a partir de sus coordenadas. Funciona con el GeoJSON descargado en tu dispositivo.
 
-1. Abre [el código del ejemplo](https://github.com/avparquedelmar/barrios-alicante/blob/main/ejemplo.html) y descarga el archivo con **Download raw file**.
-2. Abre `ejemplo.html` en un navegador con conexión a internet. Pulsa **Elegir otro barrio**.
-3. Edita el archivo en un editor de texto. Prueba a cambiar `barrios.filter(b => b !== anterior)` por `barrios.filter(b => b !== anterior && b.piezas === 1)`. Guarda y recarga. Ahora solo aparecerán zonas de una pieza.
+### Descarga y ejecuta el ejemplo
 
-La idea básica es leer el índice público y construir enlaces con cada identificador. Puedes probar esto en la consola del navegador desde el visor.
+1. Crea una carpeta en tu equipo y guarda estos cuatro archivos dentro.
+   - [ejemplo.html](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/ejemplo.html), la aplicación y su código JavaScript.
+   - [barrios.geojson](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson), los datos municipales.
+   - [leaflet.js](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.js) y [leaflet.css](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.css), la biblioteca de mapas. Si el navegador muestra el texto del archivo, guárdalo con su nombre original.
+2. Abre `ejemplo.html` con el navegador.
+3. Pulsa **Abrir el GeoJSON descargado** y selecciona `barrios.geojson`.
+4. Pulsa cualquier punto del mapa. Verás el barrio y las coordenadas del clic.
 
-```js
-const base = 'https://avparquedelmar.github.io/barrios-alicante/';
-const respuesta = await fetch(base + 'barrios.json');
-if (!respuesta.ok) throw Error(respuesta.status);
-const barrios = await respuesta.json();
-console.table(barrios.map(b => ({
-  barrio: b.nombre,
-  mapa: base + '#' + b.id,
-  datos: base + 'barrios/' + b.id + '.geojson'
-})));
-```
+Una vez guardados los archivos, puedes ejecutar la aplicación sin conexión y sin instalar un servidor. También puedes probarla en la web y elegir el GeoJSON descargado desde allí.
+
+### Cómo identifica el barrio
+
+Leaflet devuelve la latitud y longitud del clic. El código las convierte al orden GeoJSON, `[longitud, latitud]`, y comprueba si el punto está dentro de cada polígono. Para ello cuenta los cruces de un rayo horizontal con sus límites y tiene en cuenta los posibles huecos.
+
+El ejemplo muestra las coordenadas con siete decimales (el cálculo utiliza los valores originales), resalta las zonas que contienen el punto y muestra todos sus nombres si hay varias coincidencias. En puntos sin coincidencia muestra «Sin barrio identificado». Los resultados junto a los límites deben interpretarse con cautela.
+
+Abre `ejemplo.html` con un editor de texto para ver las funciones `dentroDelAnillo` y `contiene` y el tratamiento del clic.
 
 ## Ejecuta el visor en tu equipo
 
@@ -58,7 +60,7 @@ cd barrios-alicante
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre [localhost en el puerto 8000](http://127.0.0.1:8000/). En Windows puedes sustituir `python3` por `py`. Para detener el servidor pulsa Ctrl+C. El visor lee archivos locales mediante HTTP. Solo la capa opcional de calles necesita conexión. El ejemplo usa el índice público salvo que cambies su variable `base` por `'./'`.
+Abre [localhost en el puerto 8000](http://127.0.0.1:8000/). En Windows puedes sustituir `python3` por `py`. Para detener el servidor pulsa Ctrl+C. El visor lee archivos locales mediante HTTP. Solo la capa opcional de calles necesita conexión. El ejemplo lee el GeoJSON que selecciones en tu dispositivo.
 
 ## Fuente y alcance
 
