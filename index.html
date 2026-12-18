@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrios de Alicante · AV Parque del Mar</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#113e43;font:16px/1.45 system-ui;background:#fffdf7}
+main{display:grid;grid-template-columns:340px 1fr;height:100dvh}
+aside{padding:26px;display:flex;flex-direction:column;min-height:0}
+small{font:bold 11px monospace;letter-spacing:1px;color:#007367}
+h1{font:normal 48px/.98 Georgia;letter-spacing:-2px;margin:18px 0}
+a{color:#00685e;text-underline-offset:3px}
+input,button,.download{font:inherit;color:inherit;padding:10px 12px;border:1px solid #b9ccc6;border-radius:8px;background:white;cursor:pointer}
+input{width:100%;cursor:text}
+#lista{overflow:auto;flex:1;margin:10px 0;border-bottom:1px solid #ccd9d1}
+#lista a{display:block;text-decoration:none;padding:9px 5px;border-top:1px solid #dfe6dc}
+#lista a:hover,#lista a[aria-current]{background:#e2f2eb}
+.download{display:block;background:#103e43;color:white;text-decoration:none;text-align:center}
+footer{font-size:13px;margin-top:12px}
+section{position:relative;min-width:0}
+#mapa{height:100%;background-color:#e4f2f3;background-image:linear-gradient(#fff6 1px,transparent 1px),linear-gradient(90deg,#fff6 1px,transparent 1px);background-size:50px 50px}
+nav,article{position:absolute;z-index:500;left:16px;display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+nav{top:14px}article{bottom:34px;background:#fffdf7;padding:15px;border-radius:12px;box-shadow:0 6px 26px #00394229;max-width:90%;align-items:center;gap:12px}
+article[hidden]{display:none}strong{font:24px Georgia}button:hover,button[aria-pressed=true]{background:#ffdfaa}
+.leaflet-tooltip{font:bold 14px system-ui}
+@media(max-width:720px){main{grid-template-columns:100%;grid-template-rows:55% 45%}section{grid-row:1}aside{padding:12px 16px}h1{font-size:29px;margin:4px 0 8px}small{font-size:10px}nav{left:6px;top:8px}button,.download,input{padding:7px;font-size:14px}footer{margin-top:5px;font-size:11px}article{padding:9px;gap:7px;bottom:32px}strong{font-size:18px;width:100%}}
+.nombre{font:600 12px system-ui;color:#103e43;text-shadow:0 0 4px white,0 0 4px white;white-space:nowrap;pointer-events:none;text-align:center}
+</style>
+<main>
+<aside>
+<small>AV PARQUE DEL MAR · DATOS ABIERTOS</small>
+<h1>Barrios de Alicante</h1>
+<input type="search" aria-label="Buscar barrio" placeholder="Buscar entre 46 zonas…" id="buscar">
+<div id="lista">Cargando barrios…</div>
+<a class="download" href="barrios.geojson" download>↓ Descargar todo en GeoJSON</a>
+<footer><a href="ejemplo.html">Ejemplo en JavaScript</a> · <a href="https://github.com/avparquedelmar/barrios-alicante">Código y datos</a><br>Fuente · <a href="https://mapas.alicante.es/">Ayuntamiento de Alicante</a> · 18/12/2026</footer>
+</aside>
+<section>
+<div id="mapa" aria-label="Mapa de Alicante"></div>
+<nav><button id="ciudad">Ciudad</button><button id="todo">Municipio</button><button id="calles" aria-pressed="false">Calles</button></nav>
+<article hidden aria-live="polite"><strong></strong><a download>↓ GeoJSON</a><button id="copiar">Copiar enlace</button><button id="cerrar" aria-label="Cerrar selección">×</button></article>
+</section>
+</main>
+<script src="leaflet.js"></script>
+<script src="mapa.js"></script>
+</html>

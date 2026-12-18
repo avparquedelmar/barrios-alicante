@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un barrio al azar · Alicante</title>
+<style>
+  body { max-width:32rem; margin:12vh auto; padding:1rem; background:#fffaf0; color:#123e43; font:18px/1.6 system-ui }
+  h1 { font:44px Georgia }
+  button { background:#125c59; color:white; border:0; border-radius:8px; padding:12px; font:inherit; cursor:pointer }
+  a { color:#00685e }
+</style>
+<p>ALICANTE · EXPLORA LA CIUDAD</p>
+<h1 aria-live="polite">Un barrio al azar</h1>
+<p id="detalle">Cargando el índice…</p>
+<button disabled>Elegir otro barrio</button>
+<a id="mapa" hidden>Ver en el mapa ↗</a>
+<p>Fuente · Ayuntamiento de Alicante (18/12/2026) y
+<a href="https://github.com/avparquedelmar/barrios-alicante">AV Parque del Mar</a></p>
+<script>
+  // Cambia esta URL por './' para probar con tus propios datos locales.
+  const base = 'https://avparquedelmar.github.io/barrios-alicante/';
+  const boton = document.querySelector('button');
+  const enlace = document.querySelector('#mapa');
+  const detalle = document.querySelector('#detalle');
+
+  async function empezar() {
+    const respuesta = await fetch(base + 'barrios.json');
+    if (!respuesta.ok) throw Error(respuesta.status);
+    const barrios = await respuesta.json();
+    let anterior;
+    function elegir() {
+      const opciones = barrios.filter(b => b !== anterior);
+      const barrio = opciones[Math.floor(Math.random() * opciones.length)];
+      anterior = barrio;
+      document.querySelector('h1').textContent = barrio.nombre;
+      detalle.textContent = barrio.piezas === 1 ? 'Un único polígono en el mapa.'
+        : 'Esta zona reúne ' + barrio.piezas + ' polígonos.';
+      enlace.href = base + '#' + barrio.id;
+      enlace.hidden = false;
+    }
+    boton.onclick = elegir;
+    boton.disabled = false;
+    elegir();
+  }
+  empezar().catch(() => { detalle.textContent = 'No se pudo leer el índice. Recarga la página.' });
+</script>
+</html>
