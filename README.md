@@ -2,13 +2,13 @@
 
 **46 zonas · 54 polígonos · 1 mapa para compartir**
 
-¿Dónde acaba San Gabriel y empieza Polígono Babel? ¿Por qué Tabarca y Urbanova se iluminan a la vez? Explora los límites que utiliza la Guía Urbana del Ayuntamiento de Alicante y llévatelos a tu propio proyecto.
+¿Dónde acaba San Gabriel y empieza Polígono Babel? ¿Por qué Tabarca y Urbanova se iluminan a la vez? Explora los límites que utiliza la Guía Urbana del Ayuntamiento de Alicante.
 
 **[Abrir el mapa](https://avparquedelmar.github.io/barrios-alicante/)** · [Descargar GeoJSON](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson) · [Probar el ejemplo en JavaScript](https://avparquedelmar.github.io/barrios-alicante/ejemplo.html)
 
 [![Vista de la costa de Alicante y los barrios coloreados en el mapa interactivo](mapa.png)](https://avparquedelmar.github.io/barrios-alicante/)
 
-En [AV Parque del Mar](https://avparquedelmaralicante.com/) necesitábamos situar las inversiones municipales por barrios. Compartimos la cartografía que usamos para que puedas empezar directamente con tu pregunta, ya sea sobre arbolado, transporte o equipamientos.
+En [AV Parque del Mar](https://avparquedelmaralicante.com/) compartimos este mapa para que puedas consultar los límites de cada barrio, enlazar su ficha y descargar sus datos.
 
 ## Encuentra y comparte un barrio
 
@@ -20,7 +20,7 @@ En [AV Parque del Mar](https://avparquedelmaralicante.com/) necesitábamos situa
 
 | Quiero… | Fichero | Contenido |
 | --- | --- | --- |
-| Crear un selector de barrios | [barrios.json](https://avparquedelmar.github.io/barrios-alicante/barrios.json) | Nombres e identificadores, sin coordenadas |
+| Consultar la lista de barrios | [barrios.json](https://avparquedelmar.github.io/barrios-alicante/barrios.json) | Nombres e identificadores, sin coordenadas |
 | Abrir el mapa en QGIS | [barrios.geojson](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson) | Una colección de 46 elementos |
 | Trabajar con San Gabriel | [san-gabriel.geojson](https://avparquedelmar.github.io/barrios-alicante/barrios/san-gabriel.geojson) | Un elemento con toda su geometría |
 
