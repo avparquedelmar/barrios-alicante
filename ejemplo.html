@@ -12,23 +12,19 @@
   #mapa { height: min(58vh, 500px); min-height: 260px; background: #e4f2f3; border: 1px solid #b9ccc6; border-radius: 8px }
   #resultado { padding: 12px 16px; background: #e2f2eb; border-radius: 8px; overflow-wrap: anywhere }
   #coordenadas { font-variant-numeric: tabular-nums }
-  label { display: block; margin-top: 12px; font-weight: bold }
-  input { max-width: 100%; margin-bottom: 12px }
   footer { font-size: 13px }
 </style>
 <h1>¿En qué barrio?</h1>
-<p>Descarga <a href="barrios.geojson" download>barrios.geojson</a> y abre ese archivo aquí. Pulsa cualquier punto del mapa para averiguar a qué barrio pertenece.</p>
-<label for="archivo">Abrir el GeoJSON descargado</label>
-<input id="archivo" type="file" accept=".geojson,.json,application/geo+json,application/json">
+<p id="ayuda">Pulsa un punto del mapa. La aplicación usa su latitud y longitud para identificar el barrio.</p>
 <div id="mapa" aria-label="Mapa de Alicante"></div>
 <section id="resultado" aria-live="polite">
-  <strong id="barrio">Selecciona un archivo para empezar.</strong>
+  <strong id="barrio">Cargando barrios…</strong>
   <div id="coordenadas"></div>
 </section>
 <footer>Cartografía · Ayuntamiento de Alicante (18/12/2026) · <a href="https://avparquedelmaralicante.com/">AV Parque del Mar</a></footer>
 <script src="leaflet.js"></script>
 <script>
-  const mapa = L.map('mapa').setView([38.356, -0.48], 12);
+  const mapa = L.map('mapa', { zoomSnap: 0.1 }).setView([38.356, -0.48], 12);
   const barrio = document.querySelector('#barrio');
   const coordenadas = document.querySelector('#coordenadas');
   let zonas;
@@ -57,29 +53,36 @@
       !huecos.some(hueco => dentroDelAnillo(posicion, hueco)));
   }
 
-  document.querySelector('#archivo').addEventListener('change', async evento => {
-    const archivo = evento.target.files[0];
-    if (!archivo) return;
+  async function cargarBarrios() {
     try {
-      // File.text() lee el archivo en el dispositivo. No se envía al servidor.
-      const datos = JSON.parse(await archivo.text());
+      // La ruta relativa apunta al GeoJSON que acompaña a este HTML.
+      const respuesta = await fetch('./barrios.geojson');
+      if (!respuesta.ok) throw Error(respuesta.status);
+      const datos = await respuesta.json();
       if (datos.type !== 'FeatureCollection' || !datos.features?.length ||
           datos.features.some(f => !['Polygon', 'MultiPolygon'].includes(f.geometry?.type) ||
             typeof (f.properties?.nombre ?? f.properties?.NOMBRE) !== 'string')) {
         throw Error('Se esperaba una colección de barrios con geometrías poligonales.');
       }
       const nueva = L.geoJSON(datos, { style: { color: '#23696e', weight: 1, fillColor: '#62b6a6', fillOpacity: 0.45 } });
-      if (zonas) zonas.remove();
-      if (punto) punto.remove();
       zonas = nueva.addTo(mapa);
-      mapa.fitBounds(zonas.getBounds());
+      mapa.fitBounds(zonas.getBounds(), { padding: [8, 8], animate: false });
       barrio.textContent = 'Pulsa un punto del mapa.';
       coordenadas.textContent = '';
     } catch (error) {
-      barrio.textContent = 'No se pudo abrir el GeoJSON. Comprueba el archivo y vuelve a intentarlo.';
-      coordenadas.textContent = '';
+      barrio.textContent = location.protocol === 'file:'
+        ? 'Abre el ejemplo desde el servidor local indicado en el README.'
+        : 'No se pudo cargar barrios.geojson. Comprueba que esté junto a ejemplo.html.';
     }
-  });
+  }
+
+  if (location.hostname === 'avparquedelmar.github.io') {
+    document.querySelector('#mapa').hidden = true;
+    document.querySelector('#ayuda').textContent = 'Este ejemplo se ejecuta en tu ordenador.';
+    barrio.innerHTML = '<a href="https://github.com/avparquedelmar/barrios-alicante#tu-primera-aplicación-en-javascript">Descargar el ejemplo y consultar las instrucciones</a>';
+  } else {
+    cargarBarrios();
+  }
 
   mapa.on('click', evento => {
     if (!zonas) return;

@@ -4,7 +4,7 @@
 
 ¿Dónde acaba San Gabriel y empieza Polígono Babel? ¿Por qué Tabarca y Urbanova se iluminan a la vez? Explora los límites que utiliza la Guía Urbana del Ayuntamiento de Alicante.
 
-**[Abrir el mapa](https://avparquedelmar.github.io/barrios-alicante/)** · [Descargar GeoJSON](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson) · [Probar el ejemplo en JavaScript](https://avparquedelmar.github.io/barrios-alicante/ejemplo.html)
+**[Abrir el mapa](https://avparquedelmar.github.io/barrios-alicante/)** · [Descargar GeoJSON](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson) · [Descargar y ejecutar el ejemplo](#tu-primera-aplicación-en-javascript)
 
 [![Vista de la costa de Alicante y los barrios coloreados en el mapa interactivo](mapa.png)](https://avparquedelmar.github.io/barrios-alicante/)
 
@@ -28,19 +28,21 @@ En QGIS basta con arrastrar el GeoJSON guardado a la ventana del mapa. Para obte
 
 ## Tu primera aplicación en JavaScript
 
-[¿En qué barrio?](https://avparquedelmar.github.io/barrios-alicante/ejemplo.html) muestra cómo averiguar a qué barrio pertenece un punto a partir de sus coordenadas. Funciona con el GeoJSON descargado en tu dispositivo.
+**¿En qué barrio?** muestra cómo averiguar a qué barrio pertenece un punto a partir de sus coordenadas. Al abrirse, carga automáticamente `barrios.geojson` desde la misma carpeta que `ejemplo.html`.
 
 ### Descarga y ejecuta el ejemplo
 
-1. Crea una carpeta en tu equipo y guarda estos cuatro archivos dentro.
-   - [ejemplo.html](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/ejemplo.html), la aplicación y su código JavaScript.
-   - [barrios.geojson](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson), los datos municipales.
-   - [leaflet.js](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.js) y [leaflet.css](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.css), la biblioteca de mapas. Si el navegador muestra el texto del archivo, guárdalo con su nombre original.
-2. Abre `ejemplo.html` con el navegador.
-3. Pulsa **Abrir el GeoJSON descargado** y selecciona `barrios.geojson`.
-4. Pulsa cualquier punto del mapa. Verás el barrio y las coordenadas del clic.
+1. **Descarga los datos.** Guarda [barrios.geojson](https://avparquedelmar.github.io/barrios-alicante/barrios.geojson) en una carpeta nueva con ese nombre exacto. Si el navegador muestra el contenido, usa «Guardar enlace como…».
+2. **Descarga el código.** Guarda [ejemplo.html](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/ejemplo.html), [leaflet.js](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.js) y [leaflet.css](https://github.com/avparquedelmar/barrios-alicante/raw/refs/heads/main/leaflet.css) junto a `barrios.geojson`. Los dos últimos archivos permiten dibujar el mapa.
+3. **Ejecuta el ejemplo en tu ordenador.** Abre una terminal en la carpeta descomprimida y ejecuta el siguiente comando con Python 3. En Windows puedes sustituir `python3` por `py`.
 
-Una vez guardados los archivos, puedes ejecutar la aplicación sin conexión y sin instalar un servidor. También puedes probarla en la web y elegir el GeoJSON descargado desde allí.
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1
+   ```
+
+4. Abre [el ejemplo local](http://127.0.0.1:8000/ejemplo.html) y pulsa en el mapa. Verás el barrio y las coordenadas del clic. Para detener el servidor pulsa Ctrl+C.
+
+La línea `fetch('./barrios.geojson')` lee la copia que acabas de descargar. El servidor local permite al navegador leerla automáticamente, incluso sin conexión a internet. Si abres el HTML con doble clic, el navegador puede bloquear esa lectura.
 
 ### Cómo identifica el barrio
 
@@ -60,7 +62,7 @@ cd barrios-alicante
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre [localhost en el puerto 8000](http://127.0.0.1:8000/). En Windows puedes sustituir `python3` por `py`. Para detener el servidor pulsa Ctrl+C. El visor lee archivos locales mediante HTTP. Solo la capa opcional de calles necesita conexión. El ejemplo lee el GeoJSON que selecciones en tu dispositivo.
+Abre [localhost en el puerto 8000](http://127.0.0.1:8000/). En Windows puedes sustituir `python3` por `py`. Para detener el servidor pulsa Ctrl+C. El visor lee archivos locales mediante HTTP. Solo la capa opcional de calles necesita conexión.
 
 ## Fuente y alcance
 
